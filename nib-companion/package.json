@@ -1,0 +1,13 @@
+{
+  "name": "nib-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome MV3 companion extension (no runtime dependencies).",
+  "scripts": {
+    "icons": "node scripts/make-icons.js",
+    "animations": "node scripts/build-animations.js",
+    "check": "node --check content.js && node --check audio.js && node --check scripts/validate.js && node --check scripts/build-animations.js && node --check scripts/lib/image.js && node --input-type=module --check < background.js && node --input-type=module --check < popup.js && node --input-type=module --check < sites.js",
+    "validate": "node scripts/validate.js",
+    "test": "npm run check && npm run validate"
+  }
+}

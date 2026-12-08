@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nib Companion</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Nib Companion</h1>
+
+    <label class="row">
+      <input type="checkbox" id="global" />
+      <span>Companion enabled</span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="sound" />
+      <span>Play sounds</span>
+    </label>
+
+    <section>
+      <h2>Time limit</h2>
+      <label class="row">
+        <input type="checkbox" id="nag" />
+        <span>Scold me outside the allowed time</span>
+      </label>
+      <div class="row fields">
+        <label>Allowed from <input type="time" id="nag-start" required /></label>
+        <label>for <input type="number" id="nag-minutes" min="1" max="1440" step="1" required /> min</label>
+      </div>
+      <p id="nag-summary" class="muted"></p>
+    </section>
+
+    <section>
+      <h2>This site</h2>
+      <p id="site-name" class="muted"></p>
+      <button id="site-toggle" type="button" hidden></button>
+    </section>
+
+    <section>
+      <h2>Sites where Nib appears</h2>
+      <ul id="sites"></ul>
+      <p id="sites-empty" class="muted" hidden>None yet.</p>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

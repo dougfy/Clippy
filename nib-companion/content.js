@@ -56,7 +56,9 @@
     .mascot {
       display: block; padding: 0; margin: 0;
       background: transparent; border: 0; cursor: pointer;
+      transition: scale 550ms ease;
     }
+    .mascot.scolding { scale: 2; }
     .mascot svg { width: 64px; height: 64px; overflow: visible; animation: bob 3s ease-in-out infinite; }
     .mascot canvas {
       display: block; transform-origin: 50% 100%;
@@ -73,6 +75,7 @@
     @keyframes blink { 0%, 92%, 100% { scale: 1 1; } 95% { scale: 1 0.1; } }
     @media (prefers-reduced-motion: reduce) {
       .mascot svg, .mascot canvas, .antenna, .eyes { animation: none; }
+      .mascot { transition: none; }
     }
   `;
 
@@ -351,10 +354,14 @@
       const rect = host.getBoundingClientRect();
       const x = window.innerWidth / 2 - (rect.left + rect.width / 2);
       const y = window.innerHeight / 2 - (rect.top + rect.height / 2);
+      mascot.classList.add("scolding");
       host.style.setProperty("transition", "transform 550ms ease", "important");
       void host.offsetWidth;
       host.style.setProperty("transform", `translate3d(${x}px, ${y}px, 0)`, "important");
-      const returnToCorner = () => host?.style.setProperty("transform", "translate3d(0, 0, 0)", "important");
+      const returnToCorner = () => {
+        mascot.classList.remove("scolding");
+        host?.style.setProperty("transform", "translate3d(0, 0, 0)", "important");
+      };
       const played = player.play("no_no_no", returnToCorner);
       if (!played) returnToCorner();
       return played;

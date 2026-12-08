@@ -27,19 +27,32 @@ This project is independent of any other application. Everything lives in this f
 
 Sites are matched per scheme and hostname, so `https://mail.google.com` and `https://www.example.com` are separate entries.
 
-## Load unpacked (testing)
+## Install in Chrome (agent-assisted or manual)
 
-1. Open `chrome://extensions` in Chrome 111 or later.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select this `nib-companion` folder.
-4. Pin the extension from the puzzle-piece menu so the icon is visible.
-5. Open a normal web page, for example `https://example.com`. Nib should **not** appear yet.
-6. Click the Nib toolbar icon, then **Show Nib on this site**, and accept Chrome's permission prompt. Nib appears at once in the bottom-right corner.
-7. Click Nib to open the bubble. Try **Next tip**, the close button, and Esc.
-8. Click **Hide on this page**. Nib disappears. Reload the page and Nib comes back.
-9. In the popup, untick **Companion enabled**. Nib disappears from all tabs. Tick it again and it returns.
-10. Click **Turn off for this site** (popup or bubble). Nib disappears, and the site is removed from the list. Reload to confirm it stays gone.
-11. For email, open your webmail (for example `https://mail.google.com`), click the toolbar icon, and enable the site the same way. Nib is drawn in its own isolated container and does not touch the message list or compose fields.
+This repository contains an unpacked Chrome extension; there is no build or dependency-install step. The extension's install folder is `nib-companion/` (the folder containing `manifest.json`). Load that folder as a whole—do not select the repository root, `manifest.json` by itself, or copy files into Chrome's application folders. Loading an unpacked extension requires a user action in Chrome; an agent must not attempt to bypass Chrome's confirmation or policy controls.
+
+### Agent installation checklist
+
+1. Make sure Chrome 111 or later is installed and the repository is available locally.
+2. Resolve the repository path, then identify its `nib-companion/` directory. On this project the expected path is `/Users/dougfy/Documents/Clippy/nib-companion`; in another checkout, use that checkout's equivalent path.
+3. Check that `nib-companion/manifest.json`, `background.js`, `content.js`, `popup.html`, `popup.js`, `popup.css`, `sites.js`, `audio.html`, `audio.js`, `animations.js`, and `icons/` exist. Do not run `npm install`; this extension has no runtime dependencies.
+4. In the user's Chrome profile, open `chrome://extensions`.
+5. Enable **Developer mode**, select **Load unpacked**, and choose the full `nib-companion/` directory. If Chrome displays a permission or policy prompt, let the user review and confirm it.
+6. Confirm that Nib Companion appears on the extensions page. Pin it from the extensions menu if the user wants its toolbar button visible.
+7. Test only on a normal website: open a site, click the Nib toolbar button, choose **Show Nib on this site**, and let the user approve the per-site access prompt. The extension does not activate on any site until explicitly enabled.
+8. Report whether loading and the per-site test succeeded. If Chrome cannot be controlled by the agent, give the user these steps rather than claiming the extension was installed.
+
+Each Chrome profile needs its own installation. To update a loaded copy after source changes, use the reload icon on its extension card in `chrome://extensions`. To remove it, use **Remove** on that card. For managed Chrome installations where Developer mode or unpacked extensions are blocked, the administrator must approve an organization-supported installation method; do not try to evade the restriction.
+
+### Verify the extension
+
+1. Open a normal web page, for example `https://example.com`. Nib should **not** appear until enabled.
+2. Click the Nib toolbar icon, then **Show Nib on this site**, and accept Chrome's permission prompt. Nib appears at once in the bottom-right corner.
+3. Click Nib to open the bubble. Try **Next tip**, the close button, and Esc.
+4. Click **Hide on this page**. Nib disappears. Reload the page and Nib comes back.
+5. In the popup, untick **Companion enabled**. Nib disappears from all tabs. Tick it again and it returns.
+6. Click **Turn off for this site** (popup or bubble). Nib disappears, and the site is removed from the list. Reload to confirm it stays gone.
+7. For email, open your webmail (for example `https://mail.google.com`), click the toolbar icon, and enable the site the same way. Nib is drawn in its own isolated container and does not touch the message list or compose fields.
 
 Notes:
 - Chrome does not allow extensions on `chrome://` pages or the Chrome Web Store. The popup says so on those pages.
